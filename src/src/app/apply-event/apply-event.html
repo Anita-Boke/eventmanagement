@@ -1,0 +1,26 @@
+<div class="apply-event-bg">
+  <mat-card class="apply-event-card">
+    <h2 style="text-align:center; margin-bottom: 24px; font-weight: 600; color: #7b1fa2;">Apply for Event</h2>
+    <form [formGroup]="applyForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 20px;">
+      <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" required>
+      </mat-form-field>
+      <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" required>
+      </mat-form-field>
+      <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" required>
+      </mat-form-field>
+      <mat-form-field appearance="outline" style="width: 100%;">
+        <mat-label>Message</mat-label>
+        <textarea matInput formControlName="message"></textarea>
+      </mat-form-field>
+      <button mat-raised-button color="accent" type="submit" [disabled]="applyForm.invalid" style="height:48px; font-size:1rem; font-weight:500;">Submit Application</button>
+      <div *ngIf="error" style="color:red; margin-top:8px;">{{error}}</div>
+      <div *ngIf="success" style="color:green; margin-top:8px;">{{success}}</div>
+    </form>
+  </mat-card>
+</div>

@@ -1,0 +1,7 @@
+<div *ngIf="applicants.length === 0" style="text-align:center; margin-top:32px; color:#a044ff; font-weight:600;">
+	No applicants for this event.
+</div>
+<mat-card *ngFor="let app of applicants">
+		<h3>User: {{ app.email || app.userEmail }}</h3>
+		<p>Status: {{ app.status }}</p>
+</mat-card>

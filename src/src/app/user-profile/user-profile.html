@@ -1,0 +1,11 @@
+<p>user-profile works!</p>
+<mat-card>
+	<h2>User Profile</h2>
+	<div *ngIf="user">
+		<p><strong>Email:</strong> {{ user.email }}</p>
+		<p><strong>Role:</strong> {{ user.role }}</p>
+	</div>
+	<div *ngIf="!user">
+		<p>No user logged in.</p>
+	</div>
+</mat-card>

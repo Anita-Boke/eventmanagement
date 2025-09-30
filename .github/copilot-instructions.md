@@ -1,0 +1,6 @@
+- [x] Scaffolded Angular frontend in `src` with Angular Material
+- [x] Scaffolded JSON server backend in `backend` with db.json
+- [x] Installed all dependencies
+- [x] Created README.md with setup instructions
+- [ ] Implement authentication, role-based routing, event CRUD, user profile, navigation, event listing, event details, event application, "My Applications" for users, "View Applicants" for organizers, loading/error states, and basic animations
+- [ ] Provide all code files in the workspace structure

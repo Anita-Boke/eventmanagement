@@ -1,0 +1,146 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "organizer1@email.com",
+      "password": "orgpass",
+      "role": "organizer"
+    },
+    {
+      "id": 2,
+      "email": "user1@email.com",
+      "password": "userpass",
+      "role": "user"
+    },
+    {
+      "email": "admin@gmail.com",
+      "password": "54321",
+      "role": "organizer",
+      "id": 3
+    },
+    {
+      "email": "wintahboke@gmail.com",
+      "password": "1234",
+      "role": "user",
+      "id": 7
+    },
+    {
+      "email": "Ivy@gmail.com",
+      "password": "54321",
+      "role": "user",
+      "id": 9
+    },
+    {
+      "email": "anita@gmail.com",
+      "password": "7890",
+      "role": "organizer",
+      "id": 10
+    },
+    {
+      "email": "yolo@gmail.com",
+      "password": "Anita@4321",
+      "role": "admin",
+      "id": 11
+    },
+    {
+      "email": "Evy@gmail.com",
+      "password": "4321@t",
+      "role": "organizer",
+      "id": 12
+    },
+    {
+      "email": "Rena@gmail.com",
+      "password": "4321@r",
+      "role": "user",
+      "id": 13
+    }
+  ],
+  "events": [
+    {
+      "name": "Tech event",
+      "description": "tt",
+      "date": "0005-06-06",
+      "location": "kk",
+      "imageUrl": "",
+      "organizerId": 1,
+      "id": 5,
+      "expiryDate": "2025-12-31",
+      "applicants": [
+        {
+          "userId": 9,
+          "email": "Ivy@gmail.com",
+          "status": "Applied"
+        }
+      ]
+    },
+    {
+      "name": "Tech",
+      "description": "yalo",
+      "date": "2025-12-25",
+      "location": "karen",
+      "imageUrl": "",
+      "organizerId": 1,
+      "id": 6,
+      "expiryDate": "2025-12-31",
+      "applicants": []
+    },
+    {
+      "name": "git hut ",
+      "description": "get it",
+      "date": "2025-12-01",
+      "location": "oj",
+      "expiryDate": "2025-12-12",
+      "imageUrl": "",
+      "organizerId": 1,
+      "id": 7,
+      "applicants": []
+    },
+    {
+      "name": "Trent",
+      "description": "the reason",
+      "date": "2025-11-09",
+      "location": "karen",
+      "expiryDate": "2025-11-10",
+      "imageUrl": "",
+      "organizerId": 1,
+      "id": 9,
+      "applicants": []
+    },
+    {
+      "name": "Meet and greet",
+      "description": "YOLO",
+      "date": "2025-01-01",
+      "location": "Parklands",
+      "expiryDate": "2025-01-01",
+      "imageUrl": "",
+      "organizerId": 1,
+      "id": 11
+    },
+    {
+      "name": "Rent ",
+      "description": "Something done",
+      "date": "2025-12-01",
+      "location": "Tatu",
+      "expiryDate": "2025-02-01",
+      "imageUrl": "",
+      "organizerId": 12,
+      "id": 12
+    }
+  ],
+  "applications": [
+    {
+      "userId": 9,
+      "eventId": 5,
+      "eventTitle": "Tech event",
+      "status": "Applied",
+      "id": 1
+    },
+    {
+      "userId": 13,
+      "eventId": 5,
+      "eventTitle": "Tech event",
+      "status": "Applied",
+      "id": 2
+    }
+  ]
+}

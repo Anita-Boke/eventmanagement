@@ -1,0 +1,48 @@
+<div class="event-form-bg">
+	<div style="display:flex;justify-content:center;align-items:center;min-height:100vh;">
+		<mat-card class="event-form-card">
+			<h2 style="text-align:center; margin-bottom: 24px; font-weight: 600; color: #7b1fa2;">{{ isEditMode ? 'Edit Event' : 'Create Event' }}</h2>
+			<form [formGroup]="eventForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 20px;">
+				<ng-container *ngIf="user?.role === 'organizer'; else userForm">
+					<mat-form-field appearance="outline" style="width: 100%;">
+						<mat-label>Name</mat-label>
+						<input matInput formControlName="name" required>
+						<mat-error *ngIf="eventForm.get('name')?.invalid">Name is required</mat-error>
+					</mat-form-field>
+					<mat-form-field appearance="outline" style="width: 100%;">
+						<mat-label>Description</mat-label>
+						<textarea matInput formControlName="description" required></textarea>
+						<mat-error *ngIf="eventForm.get('description')?.invalid">Description is required</mat-error>
+					</mat-form-field>
+					<mat-form-field appearance="outline" style="width: 100%;">
+						<mat-label>Date</mat-label>
+						<input matInput formControlName="date" type="date" required>
+						<mat-error *ngIf="eventForm.get('date')?.invalid">Date is required</mat-error>
+					</mat-form-field>
+					<mat-form-field appearance="outline" style="width: 100%;">
+						<mat-label>Location</mat-label>
+						<input matInput formControlName="location" required>
+						<mat-error *ngIf="eventForm.get('location')?.invalid">Location is required</mat-error>
+					</mat-form-field>
+					<mat-form-field appearance="outline" style="width: 100%;">
+						<mat-label>Expiry Date</mat-label>
+						<input matInput formControlName="expiryDate" type="date" required>
+						<mat-error *ngIf="eventForm.get('expiryDate')?.invalid">Expiry Date is required</mat-error>
+					</mat-form-field>
+					<button mat-raised-button color="accent" type="submit" [disabled]="eventForm.invalid" style="height:48px; font-size:1rem; font-weight:500;">{{ isEditMode ? 'Update Event' : 'Create Event' }}</button>
+					<div style="margin-top: 16px; text-align: center;">
+						<button mat-stroked-button color="primary" type="button" (click)="goToEventList()">Back to Event List</button>
+					</div>
+					<div *ngIf="error" style="color:red; margin-top:8px;">{{error}}</div>
+					<div *ngIf="success" style="color:green; margin-top:8px;">{{success}}</div>
+				</ng-container>
+				<ng-template #userForm>
+					<div style="margin-top: 24px; text-align: center;">
+						<button mat-raised-button color="accent" type="button">Apply to Event</button>
+						<div style="margin-top: 8px; color: #7b1fa2; font-weight: 500;">Application Status: {{ applicationStatus }}</div>
+					</div>
+				</ng-template>
+			</form>
+		</mat-card>
+	</div>
+</div>

@@ -1,0 +1,25 @@
+<div class="login-container">
+	<mat-card class="login-card">
+		<h2>Login</h2>
+		<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+			<mat-form-field appearance="outline" style="width: 100%;">
+				<mat-label>Email</mat-label>
+				<input matInput formControlName="email" type="email" required autocomplete="email">
+				<mat-icon matPrefix>mail</mat-icon>
+				<mat-error *ngIf="loginForm.get('email')?.invalid">Valid email required</mat-error>
+			</mat-form-field>
+			<mat-form-field appearance="outline" style="width: 100%;">
+				<mat-label>Password</mat-label>
+				<input matInput formControlName="password" type="password" required autocomplete="current-password">
+				<mat-icon matPrefix>lock</mat-icon>
+				<mat-error *ngIf="loginForm.get('password')?.invalid">Password required</mat-error>
+			</mat-form-field>
+			<button mat-raised-button color="accent" type="submit" [disabled]="loginForm.invalid || loading">Login</button>
+			<div *ngIf="loading" style="margin-top:8px;color:#888;">Logging in...</div>
+			<div *ngIf="error" style="margin-top:8px;color:red;">{{error}}</div>
+		</form>
+			<div style="margin-top: 24px; text-align: center;">
+				<button mat-stroked-button color="primary" type="button" (click)="goToRegister()">Don't have an account? Register here</button>
+			</div>
+	</mat-card>
+</div>

@@ -1,0 +1,53 @@
+<app-navbar></app-navbar>
+<div class="event-list-bg"></div>
+
+
+
+
+
+<div class="event-list-modern">
+	<h2 class="event-list-title">Events</h2>
+	<div style="display: flex; align-items: center; margin-bottom: 24px; gap: 24px; justify-content: space-between;">
+	<ng-container *ngIf="user?.role === 'organizer'">
+		<button mat-raised-button class="create-event-btn" [routerLink]="['/event-form']" style="background-color: #cc1b82; color: #0c0c0c; font-weight: 600;">Create Event</button>
+	</ng-container>
+		<mat-button-toggle-group [(ngModel)]="filter" aria-label="Event Filter">
+			<mat-button-toggle value="active">Active</mat-button-toggle>
+			<mat-button-toggle value="expired">Expired</mat-button-toggle>
+			<mat-button-toggle *ngIf="user?.role === 'organizer'" value="my">My Events</mat-button-toggle>
+		</mat-button-toggle-group>
+		<button mat-raised-button color="primary" style="font-weight:600;" [routerLink]="['/event-list']">Events</button>
+	</div>
+	<div *ngIf="loading" class="event-list-loading">Loading events...</div>
+	<div *ngIf="error" class="event-list-error">{{ error }}</div>
+	<!-- Remove top-level Apply button -->
+	<div class="event-list-cards" *ngIf="!loading && !error">
+		<mat-card *ngFor="let event of filteredEvents" class="event-card-modern">
+			<mat-card-title>{{ event.name }}</mat-card-title>
+			<mat-card-content>
+				<!-- Removed duplicate Apply button for user role -->
+				<p>{{ event.description }}</p>
+				<p><strong>Upload Date:</strong> {{ event.uploadDate || event.date | date }}</p>
+				<p><strong>Expiry Date:</strong> {{ event.expiryDate | date }}</p>
+				<p><strong>Location:</strong> {{ event.location }}</p>
+				<div *ngIf="user?.role !== 'organizer'">
+					<span class="event-status" [ngClass]="getApplicationStatus(event)">{{ getApplicationStatus(event) }}</span>
+				</div>
+			</mat-card-content>
+			<mat-card-actions>
+				<ng-container *ngIf="user?.role === 'organizer' && event.organizerId === user.id">
+					<button mat-button color="accent" [routerLink]="['/edit-event', event.id]">Edit Event</button>
+					<button mat-button color="warn" (click)="deleteEvent(event.id)">Delete Event</button>
+					<button mat-button color="primary" [routerLink]="['/view-applicants', event.id]">View Applicants</button>
+				</ng-container>
+				<ng-container *ngIf="user?.role === 'user'">
+					<!-- Removed View Event and Open buttons for user role -->
+					<button mat-button color="accent" [routerLink]="['/my-applications']">My Applications</button>
+					<button mat-raised-button style="background-color:#7b1fa2;color:#fff;font-weight:600;border:2px solid #4a0072;box-shadow:0 2px 8px rgba(123,31,162,0.18);" (click)="applyToEvent(event)">Apply</button>
+					<!-- Removed button for application status -->
+				</ng-container>
+			</mat-card-actions>
+		</mat-card>
+		<div *ngIf="filteredEvents.length === 0">No events found.</div>
+	</div>
+</div>

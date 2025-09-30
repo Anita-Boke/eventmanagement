@@ -1,0 +1,35 @@
+<div class="edit-event-bg">
+  <div style="display:flex;justify-content:center;align-items:center;min-height:100vh;">
+    <mat-card class="edit-event-card">
+      <h2 style="text-align:center; margin-bottom: 24px; font-weight: 600; color: #7b1fa2;">Edit Event</h2>
+      <form [formGroup]="editEventForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 20px;">
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" required></textarea>
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Date</mat-label>
+          <input matInput formControlName="date" type="date" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Location</mat-label>
+          <input matInput formControlName="location" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Expiry Date</mat-label>
+          <input matInput formControlName="expiryDate" type="date" required>
+        </mat-form-field>
+        <button mat-raised-button color="accent" type="submit" [disabled]="editEventForm.invalid" style="height:48px; font-size:1rem; font-weight:500;">Update Event</button>
+        <div style="margin-top: 16px; text-align: center;">
+          <button mat-stroked-button color="primary" type="button" (click)="goToEventList()">Back to Event List</button>
+        </div>
+        <div *ngIf="error" style="color:red; margin-top:8px;">{{error}}</div>
+        <div *ngIf="success" style="color:green; margin-top:8px;">{{success}}</div>
+      </form>
+    </mat-card>
+  </div>
+</div>
